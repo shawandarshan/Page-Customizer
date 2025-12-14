@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Customizer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎨 Page Customizer</h1>
+      <p class="subtitle">Customize any website's appearance</p>
+    </div>
+    
+    <!-- Dark Mode Toggle -->
+    <div class="control-section">
+      <div class="control-row">
+        <label class="control-label">Dark Mode</label>
+        <label class="toggle-switch">
+          <input type="checkbox" id="darkModeToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Background Color -->
+    <div class="control-section">
+      <div class="control-row">
+        <label class="control-label">Background Color</label>
+        <input type="color" id="backgroundColorPicker" value="#ffffff">
+      </div>
+      <div class="control-row">
+        <input type="text" id="backgroundColorInput" placeholder="#ffffff" class="color-input">
+        <button id="resetBackgroundColor" class="reset-btn">Reset</button>
+      </div>
+    </div>
+
+    <!-- Font Size -->
+    <div class="control-section">
+      <div class="control-row">
+        <label class="control-label">Font Size</label>
+        <input type="range" id="fontSizeSlider" min="10" max="24" value="16" step="1">
+        <span id="fontSizeValue" class="value-display">16px</span>
+      </div>
+    </div>
+
+    <!-- Font Style/Family -->
+    <div class="control-section">
+      <div class="control-row">
+        <label class="control-label">Font Family</label>
+        <select id="fontFamilySelect" class="select-input">
+          <option value="">Default</option>
+          <option value="Arial, sans-serif">Arial</option>
+          <option value="'Times New Roman', serif">Times New Roman</option>
+          <option value="'Courier New', monospace">Courier New</option>
+          <option value="Georgia, serif">Georgia</option>
+          <option value="Verdana, sans-serif">Verdana</option>
+          <option value="'Comic Sans MS', cursive">Comic Sans MS</option>
+          <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Apply/Reset All -->
+    <div class="control-section">
+      <button id="applyAllBtn" class="action-btn">Apply All</button>
+      <button id="resetAllBtn" class="action-btn secondary">Reset All</button>
+    </div>
+
+    <div class="info">
+      <p>Changes are saved automatically and applied to the current tab.</p>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
+
