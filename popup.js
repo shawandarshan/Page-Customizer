@@ -157,6 +157,40 @@ document.addEventListener('DOMContentLoaded', () => {
     osc.stop(audioCtx.currentTime + 0.2);
   }
 
+  function playSupportSound() {
+    initAudio();
+    // Create a happy, cheerful ascending melody
+    // C5, D5, E5, G5, C6 - A joyful rising scale ending on a high note
+    const notes = [523.25, 587.33, 659.25, 783.99, 1046.50]; // C5, D5, E5, G5, C6
+    const duration = 0.12;
+    const startTime = audioCtx.currentTime;
+
+    notes.forEach((freq, index) => {
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+
+      // Use a brighter waveform for a happier sound
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startTime + index * 0.06);
+      
+      // Add a slight pitch bend upward for extra cheerfulness on the last note
+      if (index === notes.length - 1) {
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.1, startTime + index * 0.06 + duration * 0.5);
+      }
+
+      // Brighter, more energetic envelope
+      gainNode.gain.setValueAtTime(0, startTime + index * 0.06);
+      gainNode.gain.linearRampToValueAtTime(0.1, startTime + index * 0.06 + 0.02);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + index * 0.06 + duration);
+
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      osc.start(startTime + index * 0.06);
+      osc.stop(startTime + index * 0.06 + duration);
+    });
+  }
+
   // Reset Background Color
   resetBackgroundColorBtn.addEventListener('click', () => {
     // Play sound
@@ -233,6 +267,21 @@ document.addEventListener('DOMContentLoaded', () => {
       sendUpdateToContentScript();
     });
   });
+
+  // Buy Me a Coffee Button
+  const bmcButton = document.querySelector('.bmc-button');
+  if (bmcButton) {
+    bmcButton.addEventListener('click', (e) => {
+      // Play cheerful support sound
+      playSupportSound();
+
+      // Add pulse animation
+      bmcButton.classList.add('animate-pulse');
+      setTimeout(() => {
+        bmcButton.classList.remove('animate-pulse');
+      }, 500);
+    });
+  }
 
   // Send update to content script
   function sendUpdateToContentScript() {
