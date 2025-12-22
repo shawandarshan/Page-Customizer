@@ -271,8 +271,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Buy Me a Coffee Button
   const bmcButton = document.querySelector('.bmc-button');
   if (bmcButton) {
-    bmcButton.addEventListener('click', (e) => {
-      // Play cheerful support sound
+    // Play sound on mousedown (fires before click, ensures sound plays)
+    bmcButton.addEventListener('mousedown', (e) => {
+      // Play cheerful support sound immediately
       playSupportSound();
 
       // Add pulse animation
@@ -280,6 +281,12 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         bmcButton.classList.remove('animate-pulse');
       }, 500);
+    });
+
+    // Also handle click for touch devices
+    bmcButton.addEventListener('click', (e) => {
+      // Play sound on click as well (for touch devices)
+      playSupportSound();
     });
   }
 
